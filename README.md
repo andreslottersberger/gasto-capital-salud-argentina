@@ -15,7 +15,7 @@ El trabajo documenta la depuración de datos en Excel, su consulta en MySQL y la
 | 2019 | 0,5440 % |
 | 2021 | 0,3165 % |
 
-**Variación:** aproximadamente **−0,2275 puntos porcentuales** entre ambos años. Valores redondeados de la [tabla final](data:final/argentina_2019_2021_tabla_final.csv).
+**Variación:** aproximadamente **−0,2275 puntos porcentuales** entre ambos años. Valores redondeados de la [tabla final](https://github.com/andreslottersberger/gasto-capital-salud-argentina/blob/main/data:final/argentina_2019_2021_tabla_final.csv).
 
 La participación del gasto de capital en salud en el PBI fue menor en 2021. La comparación de dos años es descriptiva: no permite atribuir el cambio a la pandemia ni determinar por sí sola la evolución del gasto nominal o real.
 
@@ -64,7 +64,7 @@ WHERE a.anio = 2019
 
 ## Cómo explorar y reproducir el gráfico
 
-1. Revisá la [tabla depurada](data:processed/argentina_2015_2022_depurado.csv) y la [tabla final](data:final/argentina_2019_2021_tabla_final.csv).
+1. Revisá la [tabla depurada](https://github.com/andreslottersberger/gasto-capital-salud-argentina/blob/main/data:processed/argentina_2015_2022_depurado.csv) y la [tabla final](https://github.com/andreslottersberger/gasto-capital-salud-argentina/blob/main/data:final/argentina_2019_2021_tabla_final.csv).
 2. En R o RStudio, instalá las dependencias si todavía no las tenés:
    ```r
    install.packages(c("dplyr", "tidyr", "ggplot2"))
@@ -78,8 +78,8 @@ El script muestra el gráfico en la sesión de R; la imagen incluida en el repos
 
 | Ruta | Contenido |
 | --- | --- |
-| [data:processed/](data:processed/) | Datos depurados de Argentina. |
-| [data:final/](data:final/) | Tabla con los valores usados en la comparación. |
+| [data:processed/](https://github.com/andreslottersberger/gasto-capital-salud-argentina/tree/main/data:processed) | Datos depurados de Argentina. |
+| [data:final/](https://github.com/andreslottersberger/gasto-capital-salud-argentina/tree/main/data:final) | Tabla con los valores usados en la comparación. |
 | [sql/](sql/) | Consulta para obtener la tabla final. |
 | [r/](r/) | Script de transformación y visualización. |
 | [output/](output/) | Gráfico final en formato JPEG. |
