@@ -1,51 +1,53 @@
-📊 Gasto de capital en salud en Argentina (% del PBI)
+# Gasto de capital en salud en Argentina
 
-Este repositorio documenta un **proyecto de análisis de datos** realizado a partir de información del **Banco Mundial**, cuyo objetivo es comparar el **gasto de capital en salud en Argentina**, medido como porcentaje del Producto Bruto Interno (PBI), en los años **2019 y 2021**. Elegimos estos años debido al impacto empírico de la pandemia de COVID-19.
+**Análisis descriptivo con datos del Banco Mundial · Excel, SQL y R**
 
-El proyecto busca mostrar un **flujo de trabajo completo**, desde la obtención de datos crudos hasta su limpieza en excel y posterior reordenamiento en una tabla hecha con MySQL, consulta y visualización final, utilizando herramientas ampliamente empleadas en análisis de datos.
+Proyecto realizado por **Andrés Lottersberger y Estanislao Molinas** para comparar el gasto de capital en salud de Argentina en **2019 y 2021**, expresado como porcentaje del PBI.
 
-## 🎯 Objetivo del proyecto
+El trabajo documenta la depuración de datos en Excel, su consulta en MySQL y la visualización en R.
 
-El objetivo principal es **comparar y visualizar el gasto de capital en salud en Argentina**, expresado como porcentaje del PBI.
+## Resultado principal
 
-De manera complementaria, el proyecto tiene un objetivo metodológico: **documentar un pipeline de análisis de datos**, integrando distintas herramientas y lenguajes (Excel, SQL y R), con fines educativos y demostrativos.
+![Comparación del gasto de capital en salud en Argentina en 2019 y 2021](output/grafico_final.jpeg)
 
-## 📌 Indicador analizado
+| Año | Gasto de capital en salud (% del PBI) |
+| --- | ---: |
+| 2019 | 0,5440 % |
+| 2021 | 0,3165 % |
 
-* **Nombre original de la variable:** Capital health expenditure (% of GDP)
-* **Traducción utilizada:** *Gasto de capital en salud (% del PBI)*
+**Variación:** aproximadamente **−0,2275 puntos porcentuales** entre ambos años. Valores redondeados de la [tabla final](data:final/argentina_2019_2021_tabla_final.csv).
 
-Este indicador mide la proporción del producto interno bruto que se destina a **inversión en capital del sistema de salud**.
+La participación del gasto de capital en salud en el PBI fue menor en 2021. La comparación de dos años es descriptiva: no permite atribuir el cambio a la pandemia ni determinar por sí sola la evolución del gasto nominal o real.
 
-Al tratarse de un porcentaje del PBI, no sabemos en que divisa el Banco mundial mide el porcentaje de gastos.
+## Pregunta y alcance
 
-## 🗂️ Fuente de datos
+¿Cómo varió el gasto de capital en salud de Argentina, como porcentaje del PBI, entre 2019 y 2021?
 
-Los datos utilizados provienen del **Banco Mundial**, a partir de un archivo original en formato Excel que contiene información sobre gasto en salud para múltiples países y años.
+Se eligieron un año previo a la pandemia de COVID-19 y un año posterior a su inicio. El objetivo adicional es mostrar un flujo de trabajo de análisis de datos con herramientas complementarias.
 
-link de acceso: https://datacatalog.worldbank.org/search/dataset/0037652/health-nutrition-and-population-statistics 
+## Fuente e indicador
 
-## 🛠️ Metodología y proceso de trabajo
+- **Fuente:** [Health Nutrition and Population Statistics — Banco Mundial](https://datacatalog.worldbank.org/search/dataset/0037652/health-nutrition-and-population-statistics).
+- **Indicador:** `Capital health expenditure (% of GDP)`.
+- **Unidad:** porcentaje del PBI. Es una proporción, no un importe expresado en moneda.
+- **Recorte del trabajo original:** 2015–2025, con disponibilidad observada hasta 2022.
+- **Comparación final:** 2019 y 2021.
 
-El proyecto se desarrolló en varias etapas claramente diferenciadas:
+El indicador corresponde a inversión en capital del sistema de salud; no equivale al gasto total en salud.
 
-### 1️⃣ Obtención y depuración inicial de datos (Excel)
+## Proceso de trabajo
 
-* Se partió del archivo original descargado del Banco Mundial.
-* Se aplicaron filtros para conservar únicamente los datos correspondientes a **Argentina**.
-* Se realizó un recorte temporal **2015–2025**.
-* Se eliminaron valores nulos, observándose que los datos disponibles llegaban hasta el año **2022**.
+| Etapa | Herramienta | Trabajo realizado |
+| --- | --- | --- |
+| Depuración | Excel | Filtrado de Argentina, recorte temporal y tratamiento de valores faltantes. |
+| Transformación y consulta | MySQL y DBeaver | Selección del indicador y unión de los registros de 2019 y 2021. |
+| Visualización | R y RStudio | Transformación de la tabla y gráfico de barras con `dplyr`, `tidyr` y `ggplot2`. |
 
-Esta etapa permitió obtener un conjunto de datos limpio y enfocado exclusivamente en el caso de estudio.
+### Consulta SQL
 
-### 2️⃣ Transformación y consulta de datos (SQL)
+La consulta del proyecto utiliza una tabla `argentina` con las columnas `variable`, `anio` y `valor`:
 
-* El archivo depurado fue cargado en una base de datos **MySQL**.
-* Se utilizó **DBeaver** como entorno de trabajo para la ejecución de consultas SQL.
-* Mediante una query específica, se seleccionaron los valores correspondientes a los años **2019 y 2021**, generando una tabla final con los datos de interés.
-* El uso de SQL permitió estructurar los datos de forma clara y reproducible.
-
-La Query utilizada fué: 
+```sql
 SELECT
   a.variable,
   a.valor AS valor_2019,
@@ -56,55 +58,43 @@ JOIN argentina b
 WHERE a.anio = 2019
   AND b.anio = 2021
   AND a.variable = 'Capital health expenditure (% of GDP)';
-
-### 3️⃣ Análisis y visualización (R)
-
-* La tabla final fue importada en **RStudio**.
-* Se utilizaron las siguientes librerías:
-
-  * `dplyr` para manipulación de datos
-  * `tidyr` para transformación al formato adecuado
-  * `ggplot2` para la visualización
-* Se construyó un **gráfico de barras** que compara el gasto de capital en salud (% del PBI) entre los años **2019 y 2021**.
-
-El gráfico final permite una lectura clara y directa de la variación del indicador en el período seleccionado.
-
-## 📈 Resultado
-
-El resultado principal del proyecto es una visualización que muestra la **participación del gasto de capital en salud dentro de la economía argentina**, permitiendo observar diferencias entre 2019 y 2021 y facilitando la interpretación del esfuerzo de inversión en salud en distintos contextos temporales.
-
-📌 Interpretación de los resultados
-
-El gráfico muestra que el gasto de capital en salud como porcentaje del PBI fue más elevado en 2019 que en 2021.
-Este resultado puede resultar contraintuitivo, ya que podría suponerse que, en el contexto posterior a la pandemia de COVID-19, la inversión habría aumentado o por lo menos se hubiera mantenido similar a 2019.
-
-Sin embargo, la evidencia observada sugiere lo contrario: la participación del gasto de capital en salud dentro de la economía argentina fue menor en 2021.
-
-## 📁 Estructura del repositorio
-
-```
-gasto-capital-salud-argentina/
-├─ README.md
-├─ data/
-│  ├─ raw/        # Datos originales del Banco Mundial
-│  ├─ processed/  # Datos depurados
-│  └─ final/      # Tabla final utilizada para el análisis
-├─ sql/           # Query SQL utilizada
-├─ r/             # Script en R para el gráfico
-└─ output/        # Gráfico final
 ```
 
-## 👥 Autoría
+[Consultar el archivo SQL](sql/query_tabla_final.sql).
 
-Proyecto realizado de manera conjunta junto a **Estanislao Molinas** como ejercicio de análisis de datos y visualización.
+## Cómo explorar y reproducir el gráfico
 
-## 📎 Notas finales
+1. Revisá la [tabla depurada](data:processed/argentina_2015_2022_depurado.csv) y la [tabla final](data:final/argentina_2019_2021_tabla_final.csv).
+2. En R o RStudio, instalá las dependencias si todavía no las tenés:
+   ```r
+   install.packages(c("dplyr", "tidyr", "ggplot2"))
+   ```
+3. Ejecutá [r/grafico_barras_2019_2021.R](r/grafico_barras_2019_2021.R).
+4. Cuando se abra el selector de archivos, elegí `argentina_2019_2021_tabla_final.csv`.
 
-Este repositorio tiene fines **educativos y demostrativos**.
-Los datos utilizados son de acceso público y provienen de fuentes oficiales.
+El script muestra el gráfico en la sesión de R; la imagen incluida en el repositorio está en `output/`.
 
-Linkedin: 
-- Andrés Lottersberger: www.linkedin.com/in/andreslottersberger
-- Estanislao Molinas: www.linkedin.com/in/estanislao-molinas-4057ba1b8
+## Archivos del repositorio
 
+| Ruta | Contenido |
+| --- | --- |
+| [data:processed/](data:processed/) | Datos depurados de Argentina. |
+| [data:final/](data:final/) | Tabla con los valores usados en la comparación. |
+| [sql/](sql/) | Consulta para obtener la tabla final. |
+| [r/](r/) | Script de transformación y visualización. |
+| [output/](output/) | Gráfico final en formato JPEG. |
 
+Las carpetas de datos conservan los nombres existentes en el repositorio, incluidos los dos puntos.
+
+## Límites del ejercicio
+
+El análisis utiliza una extracción de datos concreta; no constituye una actualización automática del indicador. El porcentaje puede cambiar por movimientos del gasto, del PBI o de ambos. Para evaluar tendencias, causas o resultados sanitarios harían falta más años e indicadores.
+
+El repositorio conserva datos procesados, la tabla final, la consulta y el script. El archivo original de descarga y los pasos manuales de Excel no están incorporados, por lo que la reproducción completa desde la fuente requiere reconstruir esa etapa.
+
+## Autoría
+
+Proyecto conjunto con fines educativos y demostrativos.
+
+- [Andrés Lottersberger — LinkedIn](https://www.linkedin.com/in/andreslottersberger/)
+- [Estanislao Molinas — LinkedIn](https://www.linkedin.com/in/estanislao-molinas-4057ba1b8/)
